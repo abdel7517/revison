@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Révision DC 3858 — Fiches visuelles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --rouge: #c8372d;
+  --rouge-fonce: #8b1a13;
+  --vert: #2d7a3e;
+  --vert-fonce: #1a4d26;
+  --jaune: #e8b730;
+  --jaune-clair: #fef3d0;
+  --bleu: #2d5e8b;
+  --bleu-clair: #dfeaf5;
+  --noir: #1a1a1a;
+  --gris-fonce: #3d3d3d;
+  --gris: #8a8a8a;
+  --gris-clair: #e8e6e1;
+  --creme: #f7f3ea;
+  --creme-fonce: #ede8dc;
+  --rose: #fce8e5;
+  --rose-fonce: #e8b0a8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--creme);
+  color: var(--noir);
+  line-height: 1.55;
+  font-size: 15px;
+  padding: 20px;
+}
+
+.container { max-width: 1100px; margin: 0 auto; }
+
+/* ====== HEADER ====== */
+header.titre {
+  border-top: 6px solid var(--noir);
+  border-bottom: 2px solid var(--noir);
+  padding: 30px 0 20px;
+  margin-bottom: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.titre-g h1 {
+  font-family: 'Fraunces', serif;
+  font-weight: 900;
+  font-size: clamp(32px, 5vw, 54px);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+.titre-g h1 em {
+  font-style: italic;
+  color: var(--rouge);
+}
+.titre-g .sous {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gris);
+  margin-top: 8px;
+}
+.titre-d {
+  text-align: right;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  line-height: 1.8;
+  color: var(--gris-fonce);
+}
+.titre-d strong { color: var(--rouge); }
+
+/* ====== SOMMAIRE ====== */
+.sommaire {
+  background: var(--noir);
+  color: var(--creme);
+  padding: 25px 30px;
+  margin-bottom: 40px;
+  border-radius: 2px;
+}
+.sommaire h2 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--jaune);
+  margin-bottom: 15px;
+}
+.sommaire ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px 25px;
+}
+.sommaire li {
+  font-family: 'Fraunces', serif;
+  font-size: 17px;
+  padding: 6px 0;
+  border-bottom: 1px dotted rgba(247,243,234,0.2);
+}
+.sommaire li::before {
+  content: "→ ";
+  color: var(--jaune);
+  font-family: 'JetBrains Mono', monospace;
+}
+.sommaire a { color: var(--creme); text-decoration: none; }
+.sommaire a:hover { color: var(--jaune); }
+
+/* ====== SECTIONS ====== */
+section {
+  margin-bottom: 60px;
+  page-break-inside: avoid;
+}
+section > h2 {
+  font-family: 'Fraunces', serif;
+  font-weight: 900;
+  font-size: 32px;
+  line-height: 1;
+  margin-bottom: 8px;
+  border-bottom: 4px solid var(--noir);
+  padding-bottom: 12px;
+  display: flex;
+  align-items: baseline;
+  gap: 15px;
+}
+section > h2 .num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  font-weight: 400;
+  background: var(--noir);
+  color: var(--jaune);
+  padding: 4px 10px;
+  letter-spacing: 0.1em;
+}
+.intro {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 17px;
+  color: var(--gris-fonce);
+  margin-bottom: 30px;
+  padding-left: 15px;
+  border-left: 3px solid var(--rouge);
+}
+
+h3 {
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: 22px;
+  margin: 30px 0 15px;
+  color: var(--noir);
+}
+h4 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rouge);
+  margin: 20px 0 10px;
+  font-weight: 600;
+}
+
+/* ====== CARDS MÉMO ====== */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+.card {
+  background: white;
+  border: 2px solid var(--noir);
+  padding: 20px;
+  position: relative;
+  box-shadow: 4px 4px 0 var(--noir);
+}
+.card-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background: var(--noir);
+  color: white;
+  padding: 3px 8px;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+.card-tag.rouge { background: var(--rouge); }
+.card-tag.vert { background: var(--vert); }
+.card-tag.bleu { background: var(--bleu); }
+.card-tag.jaune { background: var(--jaune); color: var(--noir); }
+.card h4 {
+  font-family: 'Fraunces', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--noir);
+  margin: 0 0 10px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.card p { font-size: 14px; color: var(--gris-fonce); }
+.card ul { font-size: 14px; padding-left: 18px; }
+.card ul li { margin-bottom: 4px; }
+
+/* ====== MNEMONIQUE ACPP ====== */
+.mnemo {
+  background: var(--noir);
+  color: white;
+  padding: 30px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 30px;
+  align-items: center;
+  margin: 25px 0;
+  border-radius: 2px;
+}
+.mnemo-lettres {
+  display: flex;
+  gap: 10px;
+  font-family: 'Fraunces', serif;
+  font-weight: 900;
+  font-size: 72px;
+  line-height: 1;
+}
+.mnemo-lettres span {
+  color: var(--jaune);
+  display: block;
+  width: 60px;
+  text-align: center;
+}
+.mnemo-desc ul { list-style: none; }
+.mnemo-desc li {
+  padding: 8px 0;
+  border-bottom: 1px dotted rgba(255,255,255,0.2);
+  display: flex;
+  gap: 15px;
+  align-items: baseline;
+}
+.mnemo-desc strong {
+  color: var(--jaune);
+  font-family: 'JetBrains Mono', monospace;
+  min-width: 25px;
+  font-size: 18px;
+}
+
+/* ====== TABLEAUX ====== */
+.table-wrapper {
+  overflow-x: auto;
+  border: 2px solid var(--noir);
+  margin: 20px 0;
+  background: white;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+th {
+  background: var(--noir);
+  color: white;
+  text-align: left;
+  padding: 12px 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 600;
+  vertical-align: top;
+}
+th.rouge-th { background: var(--rouge); }
+th.bleu-th { background: var(--bleu); }
+th.vert-th { background: var(--vert); }
+
+td {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--gris-clair);
+  vertical-align: top;
+}
+tr:last-child td { border-bottom: none; }
+tr:nth-child(even) { background: var(--creme); }
+
+td.art {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  font-size: 12px;
+  background: var(--jaune-clair) !important;
+  white-space: nowrap;
+}
+td.nom {
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: 15px;
+}
+.badge {
+  display: inline-block;
+  padding: 2px 7px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  border-radius: 3px;
+  text-transform: uppercase;
+}
+.badge.r { background: var(--rouge); color: white; }
+.badge.v { background: var(--vert); color: white; }
+.badge.j { background: var(--jaune); color: var(--noir); }
+.badge.b { background: var(--bleu); color: white; }
+.badge.n { background: var(--noir); color: white; }
+.badge.g { background: var(--gris-clair); color: var(--noir); }
+
+/* ====== SCHÉMAS ====== */
+.schema {
+  background: white;
+  border: 2px solid var(--noir);
+  padding: 25px;
+  margin: 25px 0;
+  box-shadow: 6px 6px 0 var(--jaune);
+}
+.schema-titre {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--rouge);
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+.schema svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+
+/* ====== ALERTE / WARNING ====== */
+.alerte {
+  background: var(--rose);
+  border-left: 6px solid var(--rouge);
+  padding: 15px 20px;
+  margin: 20px 0;
+  font-size: 14.5px;
+}
+.alerte strong { color: var(--rouge-fonce); }
+.alerte::before {
+  content: "⚠ ATTENTION";
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--rouge);
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.info {
+  background: var(--bleu-clair);
+  border-left: 6px solid var(--bleu);
+  padding: 15px 20px;
+  margin: 20px 0;
+  font-size: 14.5px;
+}
+.info::before {
+  content: "ℹ NOTA";
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--bleu);
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.astuce {
+  background: var(--jaune-clair);
+  border-left: 6px solid var(--jaune);
+  padding: 15px 20px;
+  margin: 20px 0;
+  font-size: 14.5px;
+}
+.astuce::before {
+  content: "★ À RETENIR";
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: #a07d00;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+/* ====== 4 QUESTIONS ====== */
+.quatre-q {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 20px 0;
+}
+.quatre-q .q {
+  background: var(--noir);
+  color: white;
+  padding: 20px 15px;
+  text-align: center;
+  position: relative;
+}
+.quatre-q .q .n {
+  font-family: 'Fraunces', serif;
+  font-size: 48px;
+  font-weight: 900;
+  color: var(--jaune);
+  line-height: 1;
+  display: block;
+  margin-bottom: 8px;
+}
+.quatre-q .q .l {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--jaune);
+  margin-bottom: 5px;
+}
+.quatre-q .q strong {
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+/* ====== FLOWCHART ====== */
+.flow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.flow-box {
+  background: white;
+  border: 2px solid var(--noir);
+  padding: 12px 18px;
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: 14px;
+  text-align: center;
+  min-width: 130px;
+  box-shadow: 3px 3px 0 var(--noir);
+}
+.flow-box.rouge { background: var(--rouge); color: white; border-color: var(--rouge-fonce); box-shadow: 3px 3px 0 var(--rouge-fonce); }
+.flow-box.jaune { background: var(--jaune); border-color: var(--noir); }
+.flow-box.vert { background: var(--vert); color: white; border-color: var(--vert-fonce); box-shadow: 3px 3px 0 var(--vert-fonce); }
+.flow-arrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 24px;
+  color: var(--noir);
+}
+
+footer {
+  margin-top: 60px;
+  padding: 20px 0;
+  border-top: 2px solid var(--noir);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gris);
+  text-align: center;
+}
+
+/* ====== IMPRESSION ====== */
+@media print {
+  body { background: white; padding: 0; font-size: 11pt; }
+  .sommaire { display: none; }
+  section { page-break-after: auto; }
+  .card, .schema { box-shadow: none; }
+  .mnemo { background: white; color: var(--noir); border: 2px solid var(--noir); }
+  .mnemo-lettres span { color: var(--rouge); }
+  .mnemo-desc strong { color: var(--rouge); }
+  .mnemo-desc li { border-color: var(--gris-clair); }
+}
+
+@media (max-width: 700px) {
+  .quatre-q { grid-template-columns: repeat(2, 1fr); }
+  .mnemo { grid-template-columns: 1fr; }
+  .mnemo-lettres { font-size: 52px; justify-content: center; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ============ HEADER ============ -->
+<header class="titre">
+  <div class="titre-g">
+    <h1>Fiches de révision<br><em>DC 3858</em></h1>
+    <div class="sous">Postes d'aiguillage à leviers individuels</div>
+  </div>
+  <div class="titre-d">
+    Référentiel Circulation<br>
+    <strong>Procédure</strong><br>
+    Version 02 — 26-03-2014<br>
+    Version 01 — 14-08-2012
+  </div>
+</header>
+
+<!-- ============ SOMMAIRE ============ -->
+<nav class="sommaire">
+  <h2>Sommaire</h2>
+  <ul>
+    <li><a href="#memo">① Fiches mémo essentielles</a></li>
+    <li><a href="#enclench">② Les enclenchements</a></li>
+    <li><a href="#signaux">③ Signaux & conditions</a></li>
+    <li><a href="#appareils">④ Appareils de voie</a></li>
+    <li><a href="#controle">⑤ Dispositifs de contrôle</a></li>
+    <li><a href="#derang">⑥ Dérangements</a></li>
+    <li><a href="#divers">⑦ Dispositifs divers</a></li>
+    <li><a href="#neige">⑧ Neige & grand froid</a></li>
+  </ul>
+</nav>
+
+<!-- ============ SECTION 1 — FICHES MÉMO ============ -->
+<section id="memo">
+  <h2><span class="num">01</span>Fiches mémo essentielles</h2>
+  <p class="intro">Les automatismes à ancrer avant tout le reste.</p>
+
+  <h3>Les 4 conditions d'ouverture d'un signal de protection</h3>
+  <p style="margin-bottom:10px;">Art. 203.2 — Le signal s'ouvre seulement si <strong>les 4 conditions</strong> sont réunies :</p>
+  <div class="mnemo">
+    <div class="mnemo-lettres">
+      <span>A</span><span>C</span><span>P</span><span>P</span>
+    </div>
+    <div class="mnemo-desc">
+      <ul>
+        <li><strong>A</strong> <span><strong>A</strong>ppareils convenablement disposés, collés dans la position donnée</span></li>
+        <li><strong>C</strong> <span><strong>C</strong>roisements dégagés</span></li>
+        <li><strong>P</strong> <span><strong>P</strong>rotection du parcours correspondant assurée</span></li>
+        <li><strong>P</strong> <span><strong>P</strong>artie de voie intéressée libre</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>La méthode des 4 questions (par enclenchement)</h3>
+  <p style="margin-bottom:10px;">Pour chaque enclenchement, savoir répondre aux 4 questions suivantes :</p>
+  <div class="quatre-q">
+    <div class="q"><span class="n">1</span><span class="l">Question</span><strong>But</strong></div>
+    <div class="q"><span class="n">2</span><span class="l">Question</span><strong>Mise en action</strong></div>
+    <div class="q"><span class="n">3</span><span class="l">Question</span><strong>Libération</strong></div>
+    <div class="q"><span class="n">4</span><span class="l">Question</span><strong>Documentation</strong></div>
+  </div>
+
+  <h3>Procédure dérangement (Art. 105.2)</h3>
+  <div class="flow">
+    <div class="flow-box rouge">CONSTAT<br>dérangement</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box jaune">MESURES<br>réglementaires<br>de sécurité</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box">ANNOTER<br>carnet de<br>dérangements</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box">AVISER<br>AC si poste<br>de gare</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box vert">AVISER<br>agent mainteneur<br>(SES / voie)</div>
+  </div>
+
+  <div class="alerte">
+    <strong>Impossibilité de manœuvrer un levier :</strong> d'abord envisager une <strong>erreur de sa part</strong> et vérifier selon la consigne rose <strong>avant</strong> de conclure au dérangement.
+  </div>
+
+  <h3>Formation & destruction d'un itinéraire (Art. 201)</h3>
+  <div class="cards-grid">
+    <div class="card" style="border-color:var(--vert);box-shadow:4px 4px 0 var(--vert);">
+      <span class="card-tag vert">FORMATION</span>
+      <h4>Mise en position RENVERSÉE</h4>
+      <p>du levier de commande du <strong>signal de protection</strong> → enclenche les leviers des aiguilles de l'itinéraire correspondant.</p>
+    </div>
+    <div class="card" style="border-color:var(--rouge);box-shadow:4px 4px 0 var(--rouge);">
+      <span class="card-tag rouge">DESTRUCTION</span>
+      <h4>Mise en position NORMALE</h4>
+      <p>du levier de commande du <strong>signal de protection</strong> → destruction de l'itinéraire.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 2 — ENCLENCHEMENTS ============ -->
+<section id="enclench">
+  <h2><span class="num">02</span>Les enclenchements</h2>
+  <p class="intro">Tableau comparatif de tous les enclenchements — le cœur du livret.</p>
+
+  <h3>Enclenchements mécaniques vs électriques</h3>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr><th style="width:18%;">Type</th><th>Art.</th><th>But</th><th>Moyens d'action</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="nom">Mécaniques</td>
+          <td class="art">201</td>
+          <td>Matérialiser les conditions de manœuvre (ordre) entre appareils de voie, signaux & appareils, signaux entre eux.</td>
+          <td>Pièces d'enclenchement (toc, tables) <em>ou</em> serrures (clés / clés conjuguées).</td>
+        </tr>
+        <tr>
+          <td class="nom">Électriques</td>
+          <td class="art">202</td>
+          <td>Compléter les enclenchements mécaniques.</td>
+          <td>Soit sur l'organe de commande via <strong>verrou de levier</strong>, soit directement sur le <strong>circuit électrique</strong> de commande.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Les 11 enclenchements électriques (§2 Chap. 2)</h3>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th class="rouge-th">Art.</th>
+          <th class="rouge-th" style="width:18%;">Enclenchement</th>
+          <th class="rouge-th">But</th>
+          <th class="rouge-th">Action</th>
+          <th class="rouge-th">Libération / Contrôle</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="art">212</td>
+          <td class="nom">C.I.P.<br><span class="badge n">Contrôle Impératif Permanent</span></td>
+          <td>Maintenir fermé (ou fermer) le signal de protection si l'aiguille ne réunit pas : concordance, collage lame appliquée, décollage lame opposée, verrouillage.</td>
+          <td>Action <strong>permanente</strong> sur le circuit électrique de commande du signal.</td>
+          <td>Signaux mécaniques à manœuvre électrique <em>ou</em> lumineux. Voie unique : agit sur disque côté pointe.</td>
+        </tr>
+        <tr>
+          <td class="art">213</td>
+          <td class="nom">C.I.F.<br><span class="badge n">Contrôle Impératif Fugitif</span></td>
+          <td><strong>Interdire la manœuvre</strong> du levier d'ouverture du signal si mêmes conditions que CIP non réunies.</td>
+          <td>Immobilise l'organe de commande en fermeture.</td>
+          <td>Signal mécanique à manœuvre mécanique. Verrou muni d'<strong>annulateur</strong>.</td>
+        </tr>
+        <tr>
+          <td class="art">214</td>
+          <td class="nom">Zone isolée</td>
+          <td>Pallier le déplacement d'un appareil pendant son franchissement.</td>
+          <td>Immobilise le levier aiguille pendant occupation de la zone.</td>
+          <td>Verrou en principe enclenché en position <strong>verrou lancé</strong>. Annulateur.</td>
+        </tr>
+        <tr>
+          <td class="art">215</td>
+          <td class="nom">Transit<br><span class="badge g">rigide / souple</span></td>
+          <td>Interdire toute modification des aiguilles assurant <strong>continuité &amp; protection</strong> de l'itinéraire <strong>devant</strong> les circulations.</td>
+          <td><strong>Rigide :</strong> toutes les aiguilles libérées <em>simultanément</em>.<br><strong>Souple :</strong> aiguilles libérées <em>au fur &amp; à mesure</em> (1 relais par zone et par sens) → <strong>orienté</strong> (P pair / I impair).</td>
+          <td>Rendu actif à la formation. T.C.O. allumage permanent = non contrôlé. Verrou avec annulateur.</td>
+        </tr>
+        <tr>
+          <td class="art">216</td>
+          <td class="nom">Approche (E.Ap.)</td>
+          <td>Rendre impossible toute <strong>destruction prématurée</strong> de l'itinéraire.</td>
+          <td>Immobilise levier signal en ouverture tant que la <strong>zone d'approche (Z.Ap.)</strong> est occupée.</td>
+          <td>Libéré si Z.Ap. libre. Si occupée : libéré par F.A. du signal <em>ou</em> occupation de la zone suivante. Contrôle <strong>EAp</strong>. Urgence : <strong>commutateur de fermeture</strong>.</td>
+        </tr>
+        <tr>
+          <td class="art">217</td>
+          <td class="nom">Parcours</td>
+          <td>Rendre impossible toute <strong>destruction prématurée</strong> de l'itinéraire.</td>
+          <td>Immobilise le levier signal <strong>dès son ouverture</strong>.</td>
+          <td>Libéré <strong>automatiquement</strong> après franchissement. Contrôle <strong>EPa</strong>. Urgence : commutateur de fermeture. Annulateur <strong>spécial</strong>.</td>
+        </tr>
+        <tr>
+          <td class="art">218</td>
+          <td class="nom">Zone de protection (Z.Pro)</td>
+          <td>Protéger mouvements &amp; véhicules en stationnement (voies à quai) — interdire accès intempestif.</td>
+          <td>Immobilise leviers signaux dès occupation d'une zone de protection.</td>
+          <td>Substitution d'indication moins impérative possible si : itinéraire formé + zones libres + Z.Ap. occupée. Verrou avec annulateur.</td>
+        </tr>
+        <tr>
+          <td class="art">219</td>
+          <td class="nom">Zone d'espacement automatique</td>
+          <td>Protéger les mouvements — interdire accès intempestif aux voies occupées.</td>
+          <td>Immobilise leviers signaux dès occupation de la zone.</td>
+          <td>Verrou avec annulateur.</td>
+        </tr>
+        <tr>
+          <td class="art">220</td>
+          <td class="nom">Proximité</td>
+          <td>Provoquer la <strong>réduction de vitesse</strong> à l'approche d'un signal.</td>
+          <td>Immobilise levier en fermeture <em>ou</em> maintient indication d'arrêt (S/C).</td>
+          <td>Libéré par attaque d'une pédale/zone en amont, pour <strong>une seule circulation</strong>. Sur carré : contrôle <strong>« EP »</strong>.</td>
+        </tr>
+        <tr>
+          <td class="art">221</td>
+          <td class="nom">Autorisations</td>
+          <td>Subordonner certaines manœuvres / mouvements à l'action d'un autre poste ou point en campagne.</td>
+          <td>Liaison entre 2 postes, ou poste + point en campagne.</td>
+          <td>Poste <strong>« autorisant »</strong> (donne) / poste <strong>« autorisé »</strong> (reçoit).</td>
+        </tr>
+        <tr>
+          <td class="art">222</td>
+          <td class="nom">Sens contraires</td>
+          <td>Interdire l'accès à une même partie de voie aux mouvements de sens contraire.</td>
+          <td>Immobilise leviers signaux des itinéraires inverses en fermeture.</td>
+          <td>Action cesse quand le 1ᵉʳ itinéraire est détruit + zones libérées.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Les 4 types d'enclenchements entre itinéraires de sens contraires (Art. 222)</h3>
+  <div class="cards-grid">
+    <div class="card">
+      <span class="card-tag bleu">TYPE 1</span>
+      <h4>Parcours banalisé</h4>
+      <p>Lorsqu'il existe un parcours <strong>commun</strong> entre deux itinéraires de sens contraire.</p>
+    </div>
+    <div class="card">
+      <span class="card-tag bleu">TYPE 2</span>
+      <h4>Voie unique</h4>
+      <p>Deux itinéraires de sens contraires <strong>dans un même poste</strong> donnent accès à une partie de voie commune.</p>
+    </div>
+    <div class="card">
+      <span class="card-tag bleu">TYPE 3</span>
+      <h4>Voie de stationnement</h4>
+      <p>Zone où circulations stationnent / manœuvres pendant stationnement. <em>Complété par un enclenchement de zone de protection</em>.</p>
+    </div>
+    <div class="card">
+      <span class="card-tag bleu">TYPE 4</span>
+      <h4>Sens</h4>
+      <p>Itinéraires inverses commandés par <strong>deux postes différents</strong> sur une même partie de voie.</p>
+    </div>
+  </div>
+
+  <div class="astuce">
+    Pour tous les enclenchements : le verrou d'enclenchement est muni d'un <strong>dispositif d'annulation</strong> qui permet la manœuvre en cas de dérangement. Exception : l'<strong>enclenchement de parcours (217)</strong> utilise un annulateur <strong>spécial</strong>, distinct du verrou.
+  </div>
+
+  <h3>Schéma : zones de l'enclenchement d'approche (Art. 216)</h3>
+  <div class="schema">
+    <div class="schema-titre">Art. 216 — Zone d'approche</div>
+    <svg viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg">
+      <!-- voie -->
+      <line x1="20" y1="130" x2="680" y2="130" stroke="#1a1a1a" stroke-width="3"/>
+      <line x1="20" y1="138" x2="680" y2="138" stroke="#1a1a1a" stroke-width="3"/>
+      <!-- sens -->
+      <polygon points="680,126 695,134 680,142" fill="#1a1a1a"/>
+      <text x="650" y="160" font-family="JetBrains Mono" font-size="10" fill="#8a8a8a">sens circulation →</text>
+      <!-- signal annonce -->
+      <line x1="150" y1="130" x2="150" y2="80" stroke="#c8372d" stroke-width="3"/>
+      <circle cx="150" cy="75" r="10" fill="#e8b730" stroke="#1a1a1a" stroke-width="2"/>
+      <text x="150" y="60" font-family="Inter" font-size="11" text-anchor="middle" font-weight="700">Signal annonce</text>
+      <text x="150" y="48" font-family="Inter" font-size="10" text-anchor="middle" fill="#8a8a8a">(le + éloigné)</text>
+      <!-- signal protection -->
+      <line x1="500" y1="130" x2="500" y2="80" stroke="#c8372d" stroke-width="3"/>
+      <circle cx="500" cy="75" r="10" fill="#c8372d" stroke="#1a1a1a" stroke-width="2"/>
+      <text x="500" y="60" font-family="Inter" font-size="11" text-anchor="middle" font-weight="700">Signal de protection</text>
+      <!-- aiguille protégée -->
+      <circle cx="600" cy="134" r="6" fill="#2d7a3e" stroke="#1a1a1a" stroke-width="2"/>
+      <text x="600" y="168" font-family="Inter" font-size="10" text-anchor="middle">appareil protégé</text>
+      <!-- zone approche -->
+      <rect x="150" y="175" width="450" height="25" fill="#fce8e5" stroke="#c8372d" stroke-width="2"/>
+      <text x="375" y="192" font-family="Fraunces" font-size="14" font-weight="700" text-anchor="middle" fill="#8b1a13">ZONE D'APPROCHE (Z.Ap.)</text>
+      <!-- flèches -->
+      <line x1="150" y1="175" x2="150" y2="145" stroke="#c8372d" stroke-width="1" stroke-dasharray="3,3"/>
+      <line x1="500" y1="175" x2="500" y2="145" stroke="#c8372d" stroke-width="1" stroke-dasharray="3,3"/>
+      <line x1="600" y1="175" x2="600" y2="145" stroke="#c8372d" stroke-width="1" stroke-dasharray="3,3"/>
+      <text x="375" y="215" font-family="Inter" font-size="11" text-anchor="middle" fill="#3d3d3d">Commence en amont du signal annonce le + éloigné → jusqu'au signal de protection (parfois jusqu'aux appareils)</text>
+    </svg>
+  </div>
+
+  <h3>Transit rigide vs Transit souple (Art. 215)</h3>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr><th></th><th class="rouge-th">Transit RIGIDE</th><th class="vert-th">Transit SOUPLE</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="nom">Libération des aiguilles</td>
+          <td><strong>Simultanée</strong> — après dégagement de la <em>totalité</em> des zones</td>
+          <td><strong>Successive</strong> — au fur et à mesure du dégagement de chaque zone</td>
+        </tr>
+        <tr>
+          <td class="nom">Réalisation</td>
+          <td>Au moyen des zones isolées de l'itinéraire</td>
+          <td>1 transit par zone isolée et par sens (1 relais de transit par zone/sens)</td>
+        </tr>
+        <tr>
+          <td class="nom">Orientation</td>
+          <td>—</td>
+          <td><strong>Oui, orienté</strong> : P (sens pair) / I (sens impair)</td>
+        </tr>
+        <tr>
+          <td class="nom">Manœuvre d'une aiguille</td>
+          <td>Tributaire de la libération de l'<strong>ensemble</strong> des zones isolées</td>
+          <td>Possible dès libération de sa zone propre</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ SECTION 3 — SIGNAUX ============ -->
+<section id="signaux">
+  <h2><span class="num">03</span>Signaux & conditions</h2>
+  <p class="intro">Art. 203 — Position normale, ouverture, fermeture.</p>
+
+  <h3>Position normale des signaux (Art. 203.1)</h3>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr><th>Type de signal</th><th>Double voie</th><th>Voie unique</th><th>Voie banalisée</th><th>Voie de service</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="nom">Signaux de cantonnement</td>
+          <td><span class="badge v">Ouverts</span></td>
+          <td><span class="badge r">Fermés</span></td>
+          <td>—</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td class="nom">Cantonnement <em>téléphonique</em></td>
+          <td colspan="3"><span class="badge r">Toujours fermés</span> (tous les cas)</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td class="nom">Signaux de protection voie principale</td>
+          <td><span class="badge g">Pas de position normale</span><br><em>(sauf consigne rose)</em></td>
+          <td><span class="badge r">Fermés</span></td>
+          <td><span class="badge g">Pas de position normale</span><br><em>(sauf consigne rose)</em></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td class="nom">Signaux voie de service / manœuvres</td>
+          <td colspan="3">—</td>
+          <td><span class="badge r">Fermés</span><br><em>(sauf consigne rose)</em></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Manœuvre au passage des circulations (Art. 203.3)</h3>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr><th>Situation</th><th>Règle</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="nom">Toutes lignes — signaux normalement fermés</td>
+          <td>Ouverts en temps utile / refermés derrière le train (sauf consigne rose).</td>
+        </tr>
+        <tr>
+          <td class="nom">Block <strong>automatique</strong> — carrés normalement ouverts</td>
+          <td><strong>Pas à fermer</strong> derrière les trains.</td>
+        </tr>
+        <tr>
+          <td class="nom">Block <strong>manuel</strong> — signaux protection normalement ouverts</td>
+          <td>Pas à fermer derrière trains <strong>passant sans arrêt</strong>. Mais fermés derrière trains <strong>s'arrêtant</strong> (sauf fermeture auto), puis rouverts quand zone libérée.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Mesures à prendre après fermeture d'un signal (Art. 203.4)</h3>
+  <div class="cards-grid">
+    <div class="card">
+      <span class="card-tag">ÉTAPE 1</span>
+      <h4>S'assurer de la fermeture effective</h4>
+      <p>Soit par le contrôle de fermeture s'il existe, soit directement (observation).</p>
+    </div>
+    <div class="card">
+      <span class="card-tag">ÉTAPE 2</span>
+      <h4>Entre signal à distance & signal d'arrêt</h4>
+      <p>S'assurer qu'<strong>aucune circulation n'est engagée</strong>. À défaut : appliquer le <strong>temps moral</strong> dépendant des circonstances locales.</p>
+    </div>
+    <div class="card">
+      <span class="card-tag rouge">ÉTAPE 3</span>
+      <h4>Entre signal d'arrêt & point protégé</h4>
+      <p>S'assurer qu'aucune circulation n'est engagée. À défaut : obtenir l'assurance que la circulation est arrêtée et ne repartira pas.</p>
+    </div>
+  </div>
+
+  <div class="info">
+    <strong>Signaux à fermeture automatique (F.A.) — Art. 203.5 :</strong> l'ouverture d'un signal fermé par F.A. est subordonnée à la <strong>remise préalable</strong> du levier de manœuvre en position de fermeture. Si habituellement ouvert → doit être manœuvré derrière <em>toutes</em> les circulations.
+  </div>
+</section>
+
+<!-- ============ SECTION 4 — APPAREILS DE VOIE ============ -->
+<section id="appareils">
+  <h2><span class="num">04</span>Appareils de voie</h2>
+  <p class="intro">Art. 204 — Aiguilles, verrous, dérailleurs, taquets, taquets dérailleurs, enrayeurs.</p>
+
+  <h3>Manœuvre : pied d'œuvre ou distance ?</h3>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr><th>Critère</th><th class="vert-th">Pied d'œuvre</th><th class="bleu-th">À distance</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="nom">Transmission rigide</td>
+          <td><strong>≤ 7 mètres</strong></td>
+          <td><strong>&gt; 7 mètres</strong></td>
+        </tr>
+        <tr>
+          <td class="nom">Autres cas</td>
+          <td>—</td>
+          <td>Transmission funiculaire, moteur électrique</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Types d'aiguilles talonnables</h3>
+  <div class="cards-grid">
+    <div class="card">
+      <span class="card-tag">TNR</span>
+      <h4>Talonnable Non Renversable</h4>
+      <p>Après talonnage, l'aiguille <strong>reprend sa position antérieure</strong>.</p>
+    </div>
+    <div class="card">
+      <span class="card-tag">TR</span>
+      <h4>Talonnable Renversable</h4>
+      <p>Après talonnage, l'aiguille <strong>conserve la position</strong> dans laquelle elle a été amenée par la circulation.</p>
+    </div>
+    <div class="card">
+      <span class="card-tag jaune">TRX</span>
+      <h4>Exceptionnelle</h4>
+      <p>Aiguille <strong>exceptionnellement talonnable et renversable</strong> → contrôlée dans ses 2 positions.</p>
+    </div>
+  </div>
+
+  <h3>Position des aiguilles selon leur situation (Art. 204.2)</h3>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr><th>Situation</th><th>Règle</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="nom">Voies principales</td>
+          <td>Sauf consigne rose, <strong>pas de position normale imposée</strong>. Position de fait = celle liée aux signaux correspondants « normalement ouverts ».</td>
+        </tr>
+        <tr>
+          <td class="nom">Voies de service</td>
+          <td>Lorsqu'elles protègent des voies principales : <strong>remises aussitôt que possible en position de protection</strong> (idem dérailleurs, taquets, taquets dérailleurs, enrayeurs).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Assurance après manœuvre (Art. 204.3)</h3>
+  <div class="astuce">
+    Après manœuvre, l'aiguilleur doit s'assurer que l'appareil a <strong>obéi</strong> et, pour une aiguille, qu'elle <strong>colle dans sa nouvelle position</strong>. Il obtient cette assurance :
+    <ul style="margin-top:8px;">
+      <li>soit par le <strong>dispositif de contrôle</strong>,</li>
+      <li>soit directement par <strong>examen de l'appareil</strong>,</li>
+      <li>soit (cas consigne rose, appareil à distance non contrôlé) par le fait que la <strong>manœuvre du levier s'est effectuée complètement, sans rencontrer ni résistance ni facilité anormales</strong>.</li>
+    </ul>
+  </div>
+
+  <h3>Dispositif « Main-Moteur » (Art. 204.4)</h3>
+  <div class="alerte">
+    Toute utilisation du dispositif « Main-Moteur » est <strong>subordonnée à l'accord verbal préalable de l'aiguilleur</strong>.<br>
+    Tant que le dispositif est utilisé : l'aiguilleur fait marquer aux circulations un <strong>arrêt au signal origine de l'itinéraire</strong> intéressé par l'aiguille, jusqu'à l'assurance que le dispositif ne sera plus utilisé.
+  </div>
+</section>
+
+<!-- ============ SECTION 5 — DISPOSITIFS DE CONTRÔLE ============ -->
+<section id="controle">
+  <h2><span class="num">05</span>Dispositifs de contrôle</h2>
+  <p class="intro">Art. 205 — Renseigner l'aiguilleur sur position / état des installations.</p>
+
+  <h3>Les dispositifs de contrôle</h3>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr><th>Ce qui est contrôlé</th><th>Dispositif</th><th>Signification</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="nom">Fermeture d'un signal</td>
+          <td><span class="badge r">voyant rouge</span></td>
+          <td>Présenté = signal fermé (ne contrôle que la commande de fermeture, <em>pas</em> l'état réel terrain).</td>
+        </tr>
+        <tr>
+          <td class="nom">Fermeture & ouverture (double contrôle)</td>
+          <td><span class="badge r">voyant rouge</span> + <span class="badge" style="background:white;color:var(--noir);border:1px solid var(--noir);">voyant blanc</span></td>
+          <td>Rouge = commande de fermeture / Blanc = commande d'ouverture.</td>
+        </tr>
+        <tr>
+          <td class="nom">Entrebâillement d'aiguille</td>
+          <td>Sonnerie</td>
+          <td>Tinte quand l'aiguille est entrebâillée (et pendant sa manœuvre). Peut être commune à plusieurs aiguilles.</td>
+        </tr>
+        <tr>
+          <td class="nom">Position d'aiguille</td>
+          <td>2 voyants</td>
+          <td>1 voyant « droite », 1 voyant « gauche » — s'allume si l'aiguille colle dans cette position.</td>
+        </tr>
+        <tr>
+          <td class="nom">Position d'un verrou</td>
+          <td>Voyant</td>
+          <td>En principe uniquement en <strong>position aiguille verrouillée</strong>.</td>
+        </tr>
+        <tr>
+          <td class="nom">Position de taquets</td>
+          <td>2 voyants</td>
+          <td>Taquet haut = position de protection / Taquet bas = franchissement possible.</td>
+        </tr>
+        <tr>
+          <td class="nom">Indicatif de zone</td>
+          <td>Voyant</td>
+          <td><strong>Renseignement seulement.</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="alerte">
+    <strong>Contrôle indicatif de zone (205.2.3) :</strong> lorsque l'indication de libération n'est <strong>pas donnée</strong>, l'aiguilleur doit considérer la partie de voie comme <strong>pouvant être occupée</strong>. L'extinction d'un contrôle indicatif de zone <strong>ne donne pas l'assurance que la zone est libre</strong>.
+  </div>
+
+  <h3>Principes d'utilisation (Art. 205.3 — "IDENT.")</h3>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr><th style="width:5%;">#</th><th>Situation</th><th>Action</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="font-family:'Fraunces',serif;font-size:24px;font-weight:900;color:var(--rouge);">1</td>
+          <td>Contrôle correspondant à la nouvelle position non obtenu après manœuvre</td>
+          <td>Considérer l'installation en <strong>dérangement</strong>, <em>sauf</em> assurance par examen terrain que l'installation a obéi.</td>
+        </tr>
+        <tr>
+          <td style="font-family:'Fraunces',serif;font-size:24px;font-weight:900;color:var(--rouge);">2</td>
+          <td>Contrôle d'une zone qu'il croit libérée ne donne pas l'indication</td>
+          <td>Considérer la zone <strong>occupée</strong>, <em>sauf</em> dérangement du contrôle vérifié par examen terrain.</td>
+        </tr>
+        <tr>
+          <td style="font-family:'Fraunces',serif;font-size:24px;font-weight:900;color:var(--rouge);">3</td>
+          <td>Contrôle d'une condition devant être réalisée avant mouvement non obtenu</td>
+          <td>Considérer que la condition <strong>n'est pas satisfaite</strong> → prendre les mesures correspondantes.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Nota — Sonnerie d'entrebâillement</h3>
+  <div class="info">
+    Si la sonnerie d'entrebâillement tinte <strong>pendant la durée de la translation et seulement pendant ce temps</strong> → assurance que l'aiguille a obéi et qu'elle colle.<br>
+    Si elle <strong>ne tinte pas</strong> OU continue à tinter après la manœuvre → conclure que la manœuvre <strong>n'a pas abouti</strong> ou que l'aiguille est entrebâillée, <em>et présumer un dérangement</em>.
+  </div>
+
+  <h3>Dispositifs de répétition & appui acoustique (Art. 206)</h3>
+  <div class="cards-grid">
+    <div class="card">
+      <span class="card-tag">RÉPÉTITION</span>
+      <h4>Dispositif de répétition</h4>
+      <p>Information au <strong>conducteur</strong> sur l'indication du signal franchi. Moyens : <strong>crocodile</strong>, et sur lignes à préannonce <strong>balise</strong> (en plus du crocodile). Dans le poste : déclenche « signal fermé » lorsque le signal est franchi « fermé ».</p>
+    </div>
+    <div class="card">
+      <span class="card-tag rouge">APPUI</span>
+      <h4>Appui acoustique</h4>
+      <p>Appuie certains <strong>carrés en fermeture</strong> : explosion d'un <strong>pétard</strong> ou d'une <strong>cartouche de détonateur</strong> lorsque le carré est franchi fermé. Conditions → CG S6A n°6 (DC 1558).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 6 — DÉRANGEMENTS ============ -->
+<section id="derang">
+  <h2><span class="num">06</span>Dérangements</h2>
+  <p class="intro">Articles 402 et 420 — les cas qui comptent le plus.</p>
+
+  <h3>Dérangement des enclenchements électriques (Art. 402)</h3>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr><th>§</th><th>Titre</th><th>Points essentiels</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="art">402.1</td>
+          <td class="nom">Dispositifs d'annulation</td>
+          <td>
+            Annulateur = annule l'effet du verrou d'enclenchement → rend possible la manœuvre du levier malgré un dérangement.<br>
+            <strong>En principe « à réitération »</strong> : retour auto en position enclenché après manœuvre.<br>
+            Sans réitération : mentionné dans consigne rose → remise manuelle obligatoire en position normale après chaque manœuvre consécutive à une annulation.<br>
+            L'annulateur est muni d'un <strong>dispositif contrôlant son utilisation</strong>.
+          </td>
+        </tr>
+        <tr>
+          <td class="art">402.2</td>
+          <td class="nom">Leviers à plusieurs enclenchements</td>
+          <td>Annulation du verrou = annule <strong>tous</strong> les enclenchements agissant sur cette position. La rupture du contrôle subsiste vis-à-vis des enclenchements de l'autre position tant que ce contrôle n'a pas été rétabli.</td>
+        </tr>
+        <tr>
+          <td class="art">402.3</td>
+          <td class="nom">Signal carré à plusieurs enclenchements</td>
+          <td>Prendre les mesures correspondantes <strong>pour chaque enclenchement</strong> avant de délivrer l'autorisation de franchissement.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="alerte">
+    <strong>RÈGLE D'OR (Art. 402.1) :</strong><br>
+    Un enclenchement électrique doit être considéré en <strong>dérangement</strong> tant que le contrôle d'utilisation de son annulateur <strong>n'est pas rétabli</strong>.<br>
+    Tant que le contrôle d'utilisation d'un annulateur n'est pas rétabli → <strong>l'arrêt des circulations est obligatoire</strong>.
+  </div>
+
+  <h3>Dérangement contraire à la sécurité (Art. 420) 🚨</h3>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr><th class="rouge-th">§</th><th class="rouge-th">Point</th><th class="rouge-th">Détail</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="art">420.1</td>
+          <td class="nom">Définition</td>
+          <td>Dérangement <strong>exceptionnel</strong> qui, en donnant une <strong>fausse assurance</strong> que certaines conditions de sécurité sont satisfaites, induit en erreur les agents — <strong>susceptible de passer inaperçu</strong>.</td>
+        </tr>
+        <tr>
+          <td class="art">420.2</td>
+          <td class="nom">Exemples</td>
+          <td>Signal présentant un aspect anormal, reddition de voie libre intempestive, libération intempestive de zone (<strong>déshuntage</strong>), etc.</td>
+        </tr>
+        <tr>
+          <td class="art">420.2</td>
+          <td class="nom">Mesures</td>
+          <td>
+            <strong>Continuer à appliquer les mesures de sécurité jusqu'à l'intervention de l'agent mainteneur</strong>, même si entre-temps l'installation recommençait à fonctionner normalement.<br>
+            Alerter <strong>Directeur Établissement Infra Circulation</strong> + <strong>Directeur Établissement Infrapôle</strong> → enquête spéciale dès que possible.<br>
+            <strong>Directeur Infra Circulation alerté dans tous les cas</strong>, même si l'Exploitation ne manœuvre pas l'installation (cas du BAL).<br>
+            Déshuntage dans zone de poste → appliquer CG S6A n°4 (DC 1556) pour circulations catégorie C.<br>
+            Engin moteur possiblement en cause → agent dirigeant <strong>Matériel</strong> associé à l'enquête spéciale.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Dérangement fugitif — cas courant</h3>
+  <div class="info">
+    Dans le cas d'un dérangement <strong>fugitif</strong> (à l'exception du dérangement contraire à la sécurité), le fonctionnement normal peut être repris dès la cessation du dérangement, <strong>même avant l'intervention de l'agent mainteneur</strong> de l'infrastructure.<br>
+    Les travaux de réparation restent utiles et doivent être exécutés dès que possible.
+  </div>
+</section>
+
+<!-- ============ SECTION 7 — DISPOSITIFS DIVERS ============ -->
+<section id="divers">
+  <h2><span class="num">07</span>Dispositifs divers</h2>
+  <p class="intro">Chapitre 5 — Boulon, dispositifs d'attention, cadenas, coupons, compteurs.</p>
+
+  <h3>Les 4 dispositifs de matérialisation — Codes couleurs</h3>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr><th>Art.</th><th>Dispositif</th><th>Couleur</th><th>Rôle</th><th>Rapport à la manœuvre</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="art">502</td>
+          <td class="nom">Dispositifs d'attention</td>
+          <td><span class="badge r">Rouge</span></td>
+          <td>Rappeler les restrictions d'utilisation (signaux, aiguilles, taquets…).</td>
+          <td>Empêche / rappelle d'empêcher.</td>
+        </tr>
+        <tr>
+          <td class="art">502</td>
+          <td class="nom">Dispositifs spéciaux d'attention</td>
+          <td><span class="badge b">Bleu</span></td>
+          <td>Idem, propres à la <strong>traction électrique</strong>.</td>
+          <td>Idem.</td>
+        </tr>
+        <tr>
+          <td class="art">503</td>
+          <td class="nom">Dispositifs de réflexion (DR)</td>
+          <td><span class="badge j">Jaune</span></td>
+          <td>Matérialiser une restriction (sécurité ou autre) — emploi <strong>à l'initiative des aiguilleurs</strong>.</td>
+          <td><strong>Ne s'oppose PAS</strong> matériellement à la manœuvre.</td>
+        </tr>
+        <tr>
+          <td class="art">504</td>
+          <td class="nom">Dispositifs d'interdiction</td>
+          <td><span class="badge n">—</span></td>
+          <td>Matérialiser une interdiction de manœuvre.</td>
+          <td><strong>Immobilisation</strong> de l'organe, <em>ou</em> plombage / retrait par la Maintenance.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Boulon de calage (Art. 501)</h3>
+  <div class="cards-grid">
+    <div class="card">
+      <span class="card-tag">USAGE 1</span>
+      <h4>Immobilisation provisoire</h4>
+      <p>D'un appareil de voie <strong>en dérangement</strong>, en attendant l'intervention de l'agent mainteneur.</p>
+    </div>
+    <div class="card">
+      <span class="card-tag">USAGE 2</span>
+      <h4>Fixation en position donnée</h4>
+      <p>Dans les cas prévus par Règlements/Notices/Consignes — avec <strong>cadenassage</strong> éventuel — pour fixer l'appareil et interdire la modification sans consentement de l'agent détenteur de la clé.</p>
+    </div>
+  </div>
+
+  <div class="astuce">
+    <strong>Pose du boulon de calage :</strong>
+    <ul style="margin-top:6px;">
+      <li>En principe sur la <strong>lame collée</strong> (l'appliquer contre le rail).</li>
+      <li>Exceptionnellement sur la <strong>lame ouverte</strong>, par écartement.</li>
+      <li>Au besoin : un boulon sur <strong>chaque lame</strong>.</li>
+      <li>Placement : au plus près de la <strong>pointe de l'aiguille</strong>, dans la chambrée de la 1ʳᵉ tringle d'écartement (ou suivante).</li>
+      <li>Contre une pièce fixe (traverse, coussinet, tringle, contrôleur…) s'opposant au déplacement vers la pointe.</li>
+      <li>Boulon d'<strong>immobilisation de pointe mobile</strong> pour les appareils concernés.</li>
+      <li>Vis de serrage normalement <strong>dévissée</strong> en attente.</li>
+    </ul>
+  </div>
+
+  <h3>Cadenas (Art. 505)</h3>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr><th>Type</th><th>Usage</th><th>Situation</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="nom"><span class="badge n">T 1</span></td>
+          <td>Cadenassage à titre <strong>PERMANENT</strong></td>
+          <td>Installations sécurité établissements sur lignes à voie unique à signalisation simplifiée, ou à trafic restreint…</td>
+        </tr>
+        <tr>
+          <td class="nom"><span class="badge g">T 2</span></td>
+          <td>Cadenassage à titre <strong>PROVISOIRE</strong></td>
+          <td>Notamment à l'occasion de <strong>travaux</strong>.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="info">
+    Installations immobilisées à titre permanent : au lieu d'un T1 on peut utiliser une <strong>serrure à clé « S »</strong>, un <strong>cadenas à ouverture contrôlée</strong>, ou un <strong>cadenas fourni par la Maintenance</strong>.
+  </div>
+
+  <h3>Dispositifs de contrôle d'utilisation — Coupon, Compteur, Plomb (Art. 506-508)</h3>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr><th>Art.</th><th>Dispositif</th><th>Principe</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="art">506 §1</td>
+          <td class="nom">Coupon de carnet à souches</td>
+          <td>Détaché d'un carnet à souches et <strong>inséré dans l'annulateur</strong> lui-même / le dispositif de garage, <em>ou</em> dans un <strong>cadenas d'immobilisation</strong> de l'annulateur.</td>
+        </tr>
+        <tr>
+          <td class="art">506 §2</td>
+          <td class="nom">Plomb</td>
+          <td>Immobilisation par un plomb que l'aiguilleur <strong>rompt</strong> puis <strong>remet en place</strong> (pince à plomber munie d'un cadenas à ouverture contrôlée → libérée le temps strict du replombage, recadenassée immédiatement après).</td>
+        </tr>
+        <tr>
+          <td class="art">506 §3</td>
+          <td class="nom">Clés de secours</td>
+          <td>Normalement immobilisées par <strong>cadenas à ouverture contrôlée</strong> ou <strong>sous scellé</strong>.</td>
+        </tr>
+        <tr>
+          <td class="art">506 §4</td>
+          <td class="nom">Plombs Maintenance</td>
+          <td><strong>Interdits aux aiguilleurs</strong>. Signaler à la Maintenance les ruptures accidentelles qu'ils constateraient.</td>
+        </tr>
+        <tr>
+          <td class="art">507</td>
+          <td class="nom">Compteur</td>
+          <td>Contrôle réalisé par un compteur avec prise en attachement de l'<strong>indication chiffrée</strong> et du <strong>motif de l'emploi</strong>. Contrôle considéré comme <strong>constamment établi</strong>.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Manœuvre des annulateurs (Art. 508) — 3 cas</h3>
+  <div class="cards-grid">
+    <div class="card">
+      <span class="card-tag vert">PREMIER EMPLOI</span>
+      <h4>Enfoncer la broche</h4>
+      <p>Dans l'appareil à l'endroit du coupon marqué d'un point noir. Abaisser, déplacer <strong>vers la droite</strong>, relever en laissant l'appareil dans cette position.</p>
+    </div>
+    <div class="card">
+      <span class="card-tag">EMPLOIS SUIVANTS</span>
+      <h4>Ramener la broche</h4>
+      <p>Avec la broche de <strong>droite vers la gauche</strong>, puis recommencer la manœuvre ci-dessus.</p>
+    </div>
+    <div class="card">
+      <span class="card-tag bleu">REMPLACEMENT DU COUPON</span>
+      <h4>Ouvrir le volet</h4>
+      <p>Ramener l'appareil de <strong>droite vers la gauche</strong>, puis ouvrir le volet en déplaçant la broche <strong>vers le haut</strong>.</p>
+    </div>
+  </div>
+
+  <div class="info">
+    <strong>Cadenas à ouverture contrôlée :</strong> son ouverture (en vue de l'emploi de l'annulateur / dispositif de garage) se fait en introduisant la clé à l'endroit du coupon marqué d'une <strong>empreinte de clé</strong>. La remise en place du cadenas se fait lors du remplacement du coupon.<br>
+    <em>Certains annulateurs et dispositifs de garage font l'objet de conditions particulières d'utilisation précisées dans la consigne rose.</em>
+  </div>
+</section>
+
+<!-- ============ SECTION 8 — NEIGE / GRAND FROID ============ -->
+<section id="neige">
+  <h2><span class="num">08</span>Neige & grand froid</h2>
+  <p class="intro">Art. 509 — Mesures particulières à prendre.</p>
+
+  <div class="schema">
+    <div class="schema-titre">Art. 509 — Actions par temps de gel / neige</div>
+    <svg viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg">
+      <!-- gel -->
+      <rect x="30" y="30" width="300" height="240" fill="#dfeaf5" stroke="#2d5e8b" stroke-width="2"/>
+      <text x="180" y="60" font-family="Fraunces" font-size="22" font-weight="900" text-anchor="middle" fill="#2d5e8b">LORSQU'IL GÈLE ❄</text>
+      <line x1="60" y1="80" x2="300" y2="80" stroke="#2d5e8b" stroke-width="1"/>
+      <text x="180" y="115" font-family="Fraunces" font-size="15" font-weight="700" text-anchor="middle" fill="#1a1a1a">Manœuvrer fréquemment :</text>
+      <circle cx="70" cy="145" r="4" fill="#2d5e8b"/>
+      <text x="85" y="149" font-family="Inter" font-size="14" fill="#1a1a1a">les signaux mécaniques</text>
+      <circle cx="70" cy="175" r="4" fill="#2d5e8b"/>
+      <text x="85" y="179" font-family="Inter" font-size="14" fill="#1a1a1a">les aiguilles</text>
+      <text x="180" y="230" font-family="Inter" font-size="12" text-anchor="middle" fill="#8a8a8a" font-style="italic">(rien de plus)</text>
+
+      <!-- neige -->
+      <rect x="370" y="30" width="300" height="240" fill="#fce8e5" stroke="#c8372d" stroke-width="2"/>
+      <text x="520" y="60" font-family="Fraunces" font-size="22" font-weight="900" text-anchor="middle" fill="#c8372d">LORSQU'IL NEIGE ☃</text>
+      <line x1="400" y1="80" x2="640" y2="80" stroke="#c8372d" stroke-width="1"/>
+      <text x="520" y="108" font-family="Fraunces" font-size="14" font-weight="700" text-anchor="middle" fill="#1a1a1a">Manœuvrer fréquemment</text>
+      <text x="520" y="125" font-family="Fraunces" font-size="14" font-weight="700" text-anchor="middle" fill="#1a1a1a">les signaux mécaniques</text>
+      <line x1="420" y1="145" x2="620" y2="145" stroke="#c8372d" stroke-width="1" stroke-dasharray="3,3"/>
+      <text x="520" y="173" font-family="Fraunces" font-size="14" font-weight="700" text-anchor="middle" fill="#c8372d">⚠ ÉVITER de manœuvrer</text>
+      <text x="520" y="190" font-family="Fraunces" font-size="14" font-weight="700" text-anchor="middle" fill="#c8372d">les aiguilles AVANT</text>
+      <text x="520" y="207" font-family="Fraunces" font-size="14" font-weight="700" text-anchor="middle" fill="#c8372d">de les avoir dégagées</text>
+      <text x="520" y="224" font-family="Fraunces" font-size="14" font-weight="700" text-anchor="middle" fill="#c8372d">de la neige</text>
+      <text x="520" y="252" font-family="Inter" font-size="11" text-anchor="middle" fill="#8a8a8a" font-style="italic">(la neige pourrait entraver la manœuvre)</text>
+    </svg>
+  </div>
+
+  <div class="alerte">
+    Ces dispositions <strong>ne concernent pas les aiguilles comportant un dispositif de réchauffage</strong>.
+  </div>
+
+  <div class="info">
+    Les Directeurs d'Établissement, alertés le cas échéant par des services spécialisés désignés par consigne locale, doivent faire <strong>surveiller spécialement le fonctionnement</strong> des installations de sécurité sujettes aux intempéries — notamment les <strong>signaux mécaniques</strong> et les <strong>aiguilles</strong>.
+  </div>
+</section>
+
+<footer>
+  Fiche de révision DC 3858 — Document synthétique à usage personnel.<br>
+  La référence officielle reste le livret complet SNCF Réseau — version 02 du 26-03-2014.
+</footer>
+
+</div>
+</body>
+</html>
